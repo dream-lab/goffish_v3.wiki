@@ -16,7 +16,7 @@ Specific requirements:
   In addition to the static graphs, time series and dynamic graphs should be natively supported by the framework. Should be able to process multiple graphs at the same time.
 
 * Dynamic arrival of graphs [2] <br>
-  Process streaming graph data.
+  Process streaming graph data. <br>
   Existing Systems with this feature:
   Streaming Graphs supported in Kineograph.
 
@@ -24,6 +24,7 @@ Specific requirements:
 * Subgraph centric programming model [1] <br>
   Programming model which should be exposed to the programmers to use the framework.
   Support to define subgraph (WCC,SCC,etc.)
+  
 
 * Repartitioning on the fly [2] <br>
   Repartitioning during run time to support efficient processing of graph.
@@ -41,7 +42,11 @@ Specific requirements:
   
 
 * Transaction jobs and long running jobs [1][2] <br>
-  Support for both type of processing: batch and real time.
+  Support for both type of processing: batch and real time.<br>
+  Support to collaborate with other types of units to accomplish any complex/multi-stage<br>
+  ref: epiCG: A GraphUnit Based Graph Processing Engine on epiC
+
+
 * Scale out and in the storage [3] <br>
   Native support for horizontal scaling of storage.
 * Analyzing packing and reliability [2] <br>
@@ -64,7 +69,7 @@ Specific requirements:
 * Write out non-graph data to file system [3] <br>
   Write results to the file system.
 * Pre-computation stats [1][2] <br>
-  Stats to gain insights about the graph and perform dynamic operations.
+  Stats to gain insights about the graph and perform dynamic operations.<br>
 * Check points [2][3] <br>
   Check points to restart and migrate graph data and worker tasks to help in recovery in case of failures.
 * Different types of input, application and architecture [1][2] <br>
@@ -72,5 +77,5 @@ Specific requirements:
 
 * Support for scale in/out for VMs<br>
   Same deployment can be used with subset of available VMs. <br>
-  Dynamically scale in/out support for VM like Storm.   
-
+  Dynamically scale in/out support for VM like Storm.   <br>
+  Supporting Elastic Scalability in Distributed Environment
