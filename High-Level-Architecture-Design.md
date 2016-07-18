@@ -4,6 +4,8 @@ Broad classification of required components:<br>
 
 1. Programming Model <br>
 Specifies the programming abstraction provided by the framework using which applications can be written. Popular choices of programming model includes vertex-centric and subgraph-centric.
+  * Synchronous vs Asynchronous : BSP, BAP 
+  * General-purpose, vertex-centric, graph-centric
 2. Runtime Model <br>
 Responsible for dynamic operations which can be performed during the run time.
 3. Storage Model <br>
