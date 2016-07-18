@@ -69,3 +69,8 @@ Specific requirements:
   Check points to restart and migrate graph data and worker tasks to help in recovery in case of failures.
 * Different types of input, application and architecture [1][2] <br>
   For applications to leverage the 3-dimensions: input, application and architecture.
+
+* Support for scale in/out for VMs
+  Same deployment can be used with subset of available VMs. <br>
+  Dynamically scale in/out support for VM like Storm.   
+
