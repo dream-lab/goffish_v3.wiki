@@ -82,7 +82,7 @@ Specific requirements:
   Dynamically scale in/out support for VM like Storm. <br>
   Supporting Elastic Scalability in Distributed Environment
 
-* Efficient partitioning technique <br>
+* Efficient partitioning technique [1][2][3] <br>
   To reduce communication overhead and optimize locality.
   * METIS, Graph Voronoi Diagram Partitioner, 2D Partitioner
   * Custom partitioner (WCC, SCC)
