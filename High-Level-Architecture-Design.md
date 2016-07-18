@@ -14,28 +14,47 @@ Responsible for admin tasks including logging, setup, UI etc.
 Specific requirements:
 * Support for time series graphs and dynamic graphs [1][2] <br>
   In addition to the static graphs, time series and dynamic graphs should be natively supported by the framework. Should be able to process multiple graphs at the same time.
+
 * Dynamic arrival of graphs [2] <br>
   Process streaming graph data.
+  Existing Systems with this feature:
+  Streaming Graphs supported in Kineograph.
+
+
 * Subgraph centric programming model [1] <br>
   Programming model which should be exposed to the programmers to use the framework.
+  Support to define subgraph (WCC,SCC,etc.)
+
 * Repartitioning on the fly [2] <br>
   Repartitioning during run time to support efficient processing of graph.
+
 * Modify topology [1][2] <br>
   Insertion, deletion and changing edge direction in the graph structure.
+
 * Updates to storage [3] <br>
   Update persistent stored data on the file system.
+
 * Operations on meta-graph [1][2] <br>
-  Processing meta-graph instead of the whole graph.
+  Processing meta-graph instead of the whole graph.<br>
+  Ability to run analytics on meta-graph before running actual algorithm, result of which can be used for resource   allocation.<br>
+  
+  
+
 * Transaction jobs and long running jobs [1][2] <br>
   Support for both type of processing: batch and real time.
 * Scale out and in the storage [3] <br>
   Native support for horizontal scaling of storage.
 * Analyzing packing and reliability [2] <br>
   Efficient packing of messages and reliably delivering them. 
+
 * Worker tasks allocation and scheduling [2] <br>
   Allocation of tasks to worker nodes and scheduling tasks.
+  Ability to specify subgraphID, workerID, HostID for a vertex in the input format itself.
+
 * Dynamic mapping of workers to VMs [2] <br>
   Dynamic mapping to efficiently use resources and reduce execution time.
+  Ability to specify threshold value for parameters like outgoing message, compute time, beyond which mapping will be recomputed.   
+
 * Composition of phases, tasks etc [1][2] <br>
   Applications can be designed as collection of phases which can have specific order and resource requirements. Generalization of master-compute, BSP, reduce, init and conclusion.
 * Flexible graph API [1] <br>
