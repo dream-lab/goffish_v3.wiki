@@ -77,6 +77,8 @@ Specific requirements:
   Ability to compute and store general statistics of a graph such as degree distribution, attribute value distribution<br>
 * Check points [2][3] <br>
   Check points to restart and migrate graph data and worker tasks to help in recovery in case of failures.<br>
+  Fault tolerance for underlying storage model.(Replication???)
+
 * Different types of input, application and architecture [1][2] <br>
   For applications to leverage the 3-dimensions: input, application and architecture.
 
