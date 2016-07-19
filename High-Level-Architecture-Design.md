@@ -21,6 +21,8 @@ Different types of input, application and architecture [1][2] <br>
 Specific requirements:
 
 ## Data Model
+What types of applicaitons/algos will benefit from these models? Motivation.
+
 * Support for time series graphs and dynamic graphs [1][2] <br>
   * Large static graphs should be supported.
     * Does large mean entire graph fits in distributed memory? Or do we also support "out of core" loading and execution? For out of core, do we persist only the delta state and not the original topo/attr already in storage? what happens to messages intended for offline parts?
@@ -55,25 +57,44 @@ Specific requirements:
   * Changing the schema for vertices and edges at runtime.
     * TODO: Look into types of property graph updates supported on graph DBs [AS]
 
-## Programming Model
-* Subgraph centric programming model [1] <br>
-  Programming model which should be exposed to the programmers to use the framework.
-  Support to define subgraph (WCC,SCC,etc.)
-  
-* Operations on meta-graph [1][2] <br>
-  Processing meta-graph instead of the whole graph.<br>
-  Ability to run analytics on meta-graph before running actual algorithm, result of which can be used for resource   allocation.<br>
+* Flexible graph API [1] <br>
+  * Flexible graph API to support various graph data structure as per the application requirements.
+  * Custom classes for graph data structure: e.g. edge list, adjacency list, user-defined
+    * TODO: Examples from Giraph [DK]
 
-* Transaction jobs and long running jobs [1][2] <br>
-  Support for both type of processing: batch and real time.<br>
-  Support to collaborate with other types of units to accomplish any complex/multi-stage<br>
-  ref: epiCG: A GraphUnit Based Graph Processing Engine on epiC
+
+## Programming Model
+  Programming model which should be exposed to the programmers to use the framework.
+
+* Synchronous Component centric models
+  * Vertex, edge, subgraph/block (WCC, SCC), partition centric. Mix of all. e.g. blogel does v-centric then b-centric for each superstep, Giraph++ is partition-centric., Gather-Apply-Scatter (GAS) model for edge-centric
+  * Use "filter" to define component dynamically, e.g. ARABESQUE
+  * Allow sampling of vertices from a graph to decide active ones
+  * Local supersteps within superstep...Giraph Unchained (BAP)
+
+* Asynchronous 
+  * e.g GraphLab
+
 
 * Composition of phases, tasks etc [1][2] <br>
-  Applications can be designed as collection of phases which can have specific order and resource requirements. Generalization of master-compute, BSP, reduce, init and conclusion.<br>
+  * Applications can be designed as collection of phases which can have specific order.
+  * There may be a fixed number of phases, or a "while(condition)" where a phase is executed till some condition is met (e.g. tested by a master, k-means has a master test edge cuts)
+  * Have init, compute, conclude parts. Each phase can have different logic for these parts.
+  * Each phase may execute on the same or different TS graph. What about dynamic graphs, collections?
+  * Each part may execute for a fixed or a variable number (VTH) of supersteps, or a master may decide. e.g. PR has 30 iters, other algos VTH.
+  * Master-compute model, global variables (aggregators), 
+  * Init and conclude phases before/after each graph? Before/after application?
+  * What is the messaging APIs exposed? between components, phases, graphs, etc.
 
-* Flexible graph API [1] <br>
-  Flexible graph API to support various graph data structure as per the application requirements.<br>
+* Transaction jobs and long running jobs [1][2] <br>
+  * Support for both type of processing: batch and real time.<br>
+  * Support to collaborate with other types of units to accomplish any complex/multi-stage<br>
+    * ref: epiCG: A GraphUnit Based Graph Processing Engine on epiC
+
+* Operations on meta-graph [1][2] <br>
+  * Processing meta-graph instead of the whole graph.<br>
+  * Ability to run analytics on meta-graph before running actual algorithm, result of which can be used for resource   allocation.<br>
+
 
 ## Runtime Model
 
