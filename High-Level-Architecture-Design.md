@@ -27,8 +27,13 @@ Specific requirements:
     * Timestamp for each graph instance, monotonically increasing timestamp between successive graphs.
     * Can the timestamp for each vertex and edge for a graph instance be different from the graph timestamp? Or have start and end time for an instance, and all vertex/edge TS fall between them. It may be that non-overlapping start/end times for graph instances may not be possible.
     * TODO: Look at kineograph on how TS graphs are supported by data model. [RD]
-  * Dynamic graphs should be natively supported by the framework. 
-  * Should be able to process multiple graphs at the same time.
+  * Dynamic graphs (slow changing structure, but related graphs) should be natively supported by the framework. 
+    * There is continuity in the structure of the graph, with graph topo deltas between "instances". E.g. social network graph or NELL graph that is changing struct over time. Property values may change too. How about property types?
+    * TODO: Look at kineograph on how dynamic graphs are supported by data model. Look at requirements for dynamic knowledge graphs. [RD, AS]
+  * Collections of graphs (unrelated graphs) should be natively supported by the framework. 
+    * Different graphs with nothing necessarilly common between them. Perform join, union, etc. across graph collections for queries, etc. 
+    * TODO: Look at collections of property graphs. What do graph DBs support? [AS]
+
 
 * Dynamic arrival of graphs [2] <br>
   * Timeseries graphs
