@@ -14,7 +14,13 @@ Deals with efficient storage and retrieval of various types of graphs. Persisten
 Responsible for admin tasks including logging, setup, UI etc.
 Necessary parameters to log such as Time(for each phase),Messages,Synchronization time etc. 
 
+Different types of input, application and architecture [1][2] <br>
+  * For applications to leverage the 3-dimensions: input, application and architecture.
+
+
 Specific requirements:
+
+## Data Model
 * Support for time series graphs and dynamic graphs [1][2] <br>
   * Large static graphs should be supported.
     * Does large mean entire graph fits in distributed memory? Or do we also support "out of core" loading and execution? For out of core, do we persist only the delta state and not the original topo/attr already in storage? what happens to messages intended for offline parts?
@@ -37,43 +43,42 @@ Specific requirements:
 
 * Dynamic arrival of graphs [2] <br>
   * Timeseries graphs
-    * Vertex or Edge updates come as a stream. Only a subset of vertices/edges, and a subset of their properties may change. Others retain their values from last updated timestamp. e.g. applications include maintaining shortest path between two vertices. e.g. Charith's work at USC, integrating stream with graph processing.
-  Process streaming graph data. <br>
-  Existing Systems with this feature:
-  Streaming Graphs supported in Kineograph.
+    * Vertex or Edge property updates come as a stream. Only a subset of vertices/edges, and a subset of their properties may change. Others retain their values from last updated timestamp. e.g. applications include maintaining shortest path between two vertices. e.g. Charith's work at USC, integrating stream with graph processing.
+  * Dynamic graphs
+    * Vertex or edge topo updates come as a stream.
 
+* Modify topology, property values and schema at runtime [1][2] <br>
+  * Insertion, deletion of vertices and edges, changing edge direction in the graph structure. Includes large deltas.
+    * TODO: Look into types of graph mutations supported on graphs [DP]
+  * Changing the values for vertices and edges at runtime.
+    * TODO: Look into types of property graph updates and vertex/edge value supported on graph DBs [AS, DK]
+  * Changing the schema for vertices and edges at runtime.
+    * TODO: Look into types of property graph updates supported on graph DBs [AS]
 
+## Programming Model
 * Subgraph centric programming model [1] <br>
   Programming model which should be exposed to the programmers to use the framework.
   Support to define subgraph (WCC,SCC,etc.)
   
-
-* Repartitioning on the fly [2] <br>
-  Repartitioning during run time to support efficient processing of graph. Dealing with dynamic graphs with topological mutations, it is necessary for this feature to be present so that workload is distributed evenly among all the workers. This may be helpful if we want to use a different partitioning method(Overhead unknown?).
-
-* Modify topology [1][2] <br>
-  Insertion, deletion and changing edge direction in the graph structure.
-
-* Updates to storage [3] <br>
-  Update persistent stored data on the file system.
-
 * Operations on meta-graph [1][2] <br>
   Processing meta-graph instead of the whole graph.<br>
   Ability to run analytics on meta-graph before running actual algorithm, result of which can be used for resource   allocation.<br>
-  
-  
 
 * Transaction jobs and long running jobs [1][2] <br>
   Support for both type of processing: batch and real time.<br>
   Support to collaborate with other types of units to accomplish any complex/multi-stage<br>
   ref: epiCG: A GraphUnit Based Graph Processing Engine on epiC
 
+* Composition of phases, tasks etc [1][2] <br>
+  Applications can be designed as collection of phases which can have specific order and resource requirements. Generalization of master-compute, BSP, reduce, init and conclusion.<br>
 
-* Scale out and in the storage [3] <br>
-  Native support for horizontal scaling of storage.
+* Flexible graph API [1] <br>
+  Flexible graph API to support various graph data structure as per the application requirements.<br>
 
-* Analyzing packing and reliability [2] <br>
-  Efficient packing of messages and reliably delivering them. 
+## Runtime Model
+
+* Repartitioning on the fly [2] <br>
+  Repartitioning during run time to support efficient processing of graph. Dealing with dynamic graphs with topological mutations, it is necessary for this feature to be present so that workload is distributed evenly among all the workers. This may be helpful if we want to use a different partitioning method(Overhead unknown?).
 
 * Worker tasks allocation and scheduling [2] <br>
   Allocation of tasks to worker nodes and scheduling tasks.
@@ -83,23 +88,13 @@ Specific requirements:
   Dynamic mapping to efficiently use resources and reduce execution time.
   Ability to specify threshold value for parameters like outgoing message, compute time, beyond which mapping will be recomputed.   
 
-* Composition of phases, tasks etc [1][2] <br>
-  Applications can be designed as collection of phases which can have specific order and resource requirements. Generalization of master-compute, BSP, reduce, init and conclusion.<br>
-* Flexible graph API [1] <br>
-  Flexible graph API to support various graph data structure as per the application requirements.<br>
-* Logging, setup, UI, reliability [4] <br>
-  Admin tasks to ease development of applications.
-* Write out non-graph data to file system [3] <br>
-  Write results to the file system. Ability to store any object to file system(Indexes,statistics etc.)
 * Pre-computation stats [1][2] <br>
   Stats to gain insights about the graph and perform dynamic operations.<br>
   Ability to compute and store general statistics of a graph such as degree distribution, attribute value distribution<br>
+
 * Check points [2][3] <br>
   Check points to restart and migrate graph data and worker tasks to help in recovery in case of failures.<br>
   Fault tolerance for underlying storage model.(Replication???)
-
-* Different types of input, application and architecture [1][2] <br>
-  For applications to leverage the 3-dimensions: input, application and architecture.
 
 * Support for scale in/out for VMs [2] <br>
   Same deployment can be used with subset of available VMs. <br>
@@ -110,3 +105,26 @@ Specific requirements:
   To reduce communication overhead and optimize locality.
   * METIS, Graph Voronoi Diagram Partitioner, 2D Partitioner
   * Custom partitioner (WCC, SCC)
+
+## Storage Model
+
+* Updates to storage [3] <br>
+  Writing changes to a graph back to the file system.
+  
+* Scale out and in the storage [3] <br>
+  Native support for horizontal scaling of storage.
+
+* Analyzing packing and reliability [2] <br>
+  Efficient packing of messages and reliably delivering them. 
+
+* Write out non-graph data to file system [3] <br>
+  Write results to the file system. Ability to store any object to file system(Indexes,statistics etc.)
+
+* Efficient partitioning technique [1][2][3] <br>
+  To reduce communication overhead and optimize locality.
+  * METIS, Graph Voronoi Diagram Partitioner, 2D Partitioner
+  * Custom partitioner (WCC, SCC)
+
+## Admin Features
+* Logging, setup, UI, reliability [4] <br>
+  Admin tasks to ease development of applications.
