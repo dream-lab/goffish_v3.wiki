@@ -9,7 +9,7 @@ Specifies the programming abstraction provided by the framework using which appl
 2. Runtime Model <br>
 Responsible for dynamic operations which can be performed during the run time. How the job executes? Given a underlying storage model, deciding where to spawn workers.
 3. Storage Model <br>
-Deals with efficient storage and retrieval of various types of graphs. Persistent Storage of graphs. Enable graph mutations(topological and properties)
+Deals with efficient storage and retrieval of various types of graphs. Persistent Storage of graphs.
 4. Admin Model <br>
 Responsible for admin tasks including logging, setup, UI etc.
 Necessary parameters to log such as Time(for each phase),Messages,Synchronization time etc. 
@@ -30,7 +30,7 @@ Specific requirements:
   
 
 * Repartitioning on the fly [2] <br>
-  Repartitioning during run time to support efficient processing of graph.
+  Repartitioning during run time to support efficient processing of graph. Dealing with dynamic graphs with topological mutations, it is necessary for this feature to be present so that workload is distributed evenly among all the workers. This may be helpful if we want to use a different partitioning method(Overhead unknown?).
 
 * Modify topology [1][2] <br>
   Insertion, deletion and changing edge direction in the graph structure.
@@ -52,6 +52,7 @@ Specific requirements:
 
 * Scale out and in the storage [3] <br>
   Native support for horizontal scaling of storage.
+
 * Analyzing packing and reliability [2] <br>
   Efficient packing of messages and reliably delivering them. 
 
@@ -64,15 +65,16 @@ Specific requirements:
   Ability to specify threshold value for parameters like outgoing message, compute time, beyond which mapping will be recomputed.   
 
 * Composition of phases, tasks etc [1][2] <br>
-  Applications can be designed as collection of phases which can have specific order and resource requirements. Generalization of master-compute, BSP, reduce, init and conclusion.
+  Applications can be designed as collection of phases which can have specific order and resource requirements. Generalization of master-compute, BSP, reduce, init and conclusion.<br>
 * Flexible graph API [1] <br>
-  Flexible graph API to support various graph data structure as per the application requirements.
+  Flexible graph API to support various graph data structure as per the application requirements.<br>
 * Logging, setup, UI, reliability [4] <br>
   Admin tasks to ease development of applications.
 * Write out non-graph data to file system [3] <br>
-  Write results to the file system.
+  Write results to the file system. Ability to store any object to file system(Indexes,statistics etc.)
 * Pre-computation stats [1][2] <br>
   Stats to gain insights about the graph and perform dynamic operations.<br>
+  Ability to compute and store general statistics of a graph such as degree distribution, attribute value distribution<br>
 * Check points [2][3] <br>
   Check points to restart and migrate graph data and worker tasks to help in recovery in case of failures.
 * Different types of input, application and architecture [1][2] <br>
@@ -81,7 +83,7 @@ Specific requirements:
 * Support for scale in/out for VMs [2] <br>
   Same deployment can be used with subset of available VMs. <br>
   Dynamically scale in/out support for VM like Storm. <br>
-  Supporting Elastic Scalability in Distributed Environment
+  Supporting Elastic Scalability in Distributed Environment <br>
 
 * Efficient partitioning technique [1][2][3] <br>
   To reduce communication overhead and optimize locality.
