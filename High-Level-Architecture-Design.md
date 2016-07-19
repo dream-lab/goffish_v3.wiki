@@ -16,9 +16,23 @@ Necessary parameters to log such as Time(for each phase),Messages,Synchronizatio
 
 Specific requirements:
 * Support for time series graphs and dynamic graphs [1][2] <br>
-  In addition to the static graphs, time series and dynamic graphs should be natively supported by the framework. Should be able to process multiple graphs at the same time.
+  * Large static graphs should be supported.
+    * Does large mean entire graph fits in distributed memory? Or do we also support "out of core" loading and execution? For out of core, do we persist only the delta state and not the original topo/attr already in storage? what happens to messages intended for offline parts?
+    * TODO: Check if other f/w support offloading parts of graph to disk, incrementally load "partitions" that are active? [DK]
+  * Property graphs should be supported.
+    * <name, type, value> set for each vertex and edge.
+    * Fixed schema for all vertices, and all edges? Or have finite types of vertices and edges, with fixed schema per type? Or have no fixed pre-defined schema, but instead have each vertex/edge have a set of <N,T,V>?
+    * TODO: Understand what property graph data models exist in lit. Consider knowledge graphs, RDF graphs. [AS]
+  * Time series graphs should be natively supported by the framework
+    * Timestamp for each graph instance, monotonically increasing timestamp between successive graphs.
+    * Can the timestamp for each vertex and edge for a graph instance be different from the graph timestamp? Or have start and end time for an instance, and all vertex/edge TS fall between them. It may be that non-overlapping start/end times for graph instances may not be possible.
+    * TODO: Look at kineograph on how TS graphs are supported by data model. [RD]
+  * Dynamic graphs should be natively supported by the framework. 
+  * Should be able to process multiple graphs at the same time.
 
 * Dynamic arrival of graphs [2] <br>
+  * Timeseries graphs
+    * Vertex or Edge updates come as a stream. Only a subset of vertices/edges, and a subset of their properties may change. Others retain their values from last updated timestamp. e.g. applications include maintaining shortest path between two vertices. e.g. Charith's work at USC, integrating stream with graph processing.
   Process streaming graph data. <br>
   Existing Systems with this feature:
   Streaming Graphs supported in Kineograph.
