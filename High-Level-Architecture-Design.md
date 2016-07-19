@@ -7,11 +7,12 @@ Specifies the programming abstraction provided by the framework using which appl
   * Synchronous vs Asynchronous : BSP, BAP 
   * General-purpose, vertex-centric, graph-centric
 2. Runtime Model <br>
-Responsible for dynamic operations which can be performed during the run time.
+Responsible for dynamic operations which can be performed during the run time. How the job executes? Given a underlying storage model, deciding where to spawn workers.
 3. Storage Model <br>
-Deals with efficient storage and retrieval of various types of graphs.
+Deals with efficient storage and retrieval of various types of graphs. Persistent Storage of graphs. Enable graph mutations(topological and properties)
 4. Admin Model <br>
 Responsible for admin tasks including logging, setup, UI etc.
+Necessary parameters to log such as Time(for each phase),Messages,Synchronization time etc. 
 
 Specific requirements:
 * Support for time series graphs and dynamic graphs [1][2] <br>
