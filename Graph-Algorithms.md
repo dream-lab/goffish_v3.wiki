@@ -1,1 +1,10 @@
-Graph Algorithms for different programming and data models
+# Static Graph Algorithms
+
+
+# TS Graph Algorithms
+
+# Dynamic Graph Algorithms
+
+# Incremental Graph Algorithms
+
+# Graph Queries
