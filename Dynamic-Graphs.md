@@ -8,4 +8,8 @@
 * Creation of snapshots commits a particular seq no for each ingest node at each data node.
 * Snapshots are taken periodically. Applications operate on the snapshots.
 * After creating a snapshot, each partition decides if each of its vertex was changed (a lot) or not, and based on that calls the compute method on that vertex.
+* Vertex centric algo, with both push (message passing) and pull (async).
+* Incremental execution of algo when each new snapshot is created.
+
+
 
