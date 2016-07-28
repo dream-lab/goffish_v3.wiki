@@ -11,11 +11,13 @@
 * Vertex centric algo, with both push (message passing) and pull (async).
 * Incremental execution of algo when each new snapshot is created.
 * Desiderata:
-** Topo update
-** Property update
-** Incremental algorithm
+ * Topo update
+ * Property update
+ * Distributed update
+ * Consistent temporal snapshots
+ * Incremental algorithm
 * Additional Reading:
-**
+ *
 
 
 
