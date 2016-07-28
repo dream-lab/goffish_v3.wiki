@@ -10,6 +10,5 @@
  * Snapshots in a time range satisfying a graph property
  * Return all vertices that matches a given predicate in a given snapshot
  * Return a subgraph BFS 
-
-
-
+* TODO:
+ * Additional reading: Data and query model for TS graphs, Timeseries in Titan [AS]
