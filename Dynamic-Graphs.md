@@ -18,8 +18,5 @@
  * Consistent temporal snapshots
  * Incremental algorithms
 * TODO
- * Additional Reading: Time evolving graphs, dynamic graphs, incremental algorithms
+ * Additional Reading: Time evolving graphs [RD], dynamic graphs [RD], incremental algorithms [DK]
  
-
-
-
