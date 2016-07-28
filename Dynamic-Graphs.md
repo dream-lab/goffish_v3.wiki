@@ -10,14 +10,16 @@
 * After creating a snapshot, each partition decides if each of its vertex was changed (a lot) or not, and based on that calls the compute method on that vertex.
 * Vertex centric algo, with both push (message passing) and pull (async).
 * Incremental execution of algo when each new snapshot is created.
-* Desiderata:
+* **Desiderata:**
+ * Is this similar to "creating" timeseries graphs rather than being a dynamic graph?
  * Topo update
  * Property update
  * Distributed update
  * Consistent temporal snapshots
- * Incremental algorithm
-* Additional Reading:
- *
+ * Incremental algorithms
+* TODO
+ * Additional Reading: Time evolving graphs, dynamic graphs, incremental algorithms
+ 
 
 
 
