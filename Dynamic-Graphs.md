@@ -10,6 +10,12 @@
 * After creating a snapshot, each partition decides if each of its vertex was changed (a lot) or not, and based on that calls the compute method on that vertex.
 * Vertex centric algo, with both push (message passing) and pull (async).
 * Incremental execution of algo when each new snapshot is created.
+* Desiderata:
+** Topo update
+** Property update
+** Incremental algorithm
+* Additional Reading:
+**
 
 
 
