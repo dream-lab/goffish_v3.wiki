@@ -13,6 +13,9 @@
  * Timeout before they move to a global barrier in case not messages are received?
 * **Features*
  * Leak messages from current sstep to workers
- * Jump to global barrier when no in messages can be processed by local sstep.
- * Send message to future phase that requires global barrier
+ * Send message to future phase that requires global barrier. Jump to global barrier when no in messages can be processed by current phase.
  * Decide to go to global barrier when stragglers processing local ssteps in few workers?
+ * What algos benefit?
+ * Aggregators?
+* **Reading**
+ * GRACE
