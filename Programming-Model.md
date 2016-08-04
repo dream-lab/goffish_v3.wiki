@@ -1,4 +1,5 @@
 # Asynchronous Graph Processing
+[Presentation Link](https://drive.google.com/open?id=0BwUbMRhXXYhqdWVPWXNucWwzX2c)
 ## Giraph Unchained (Ravi)
 * Push (Giraph) vs. Pull (GraphLab) model
  * Push model has global barrier sync cost in all supersteps. Stragglers. 40% time for sync.
