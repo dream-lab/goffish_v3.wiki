@@ -1,6 +1,6 @@
 # Dynamic Repartitioning/Balancing
-
 ## Mizan (Ravi)
+[Presentation Link](https://drive.google.com/open?id=0BwUbMRhXXYhqVGxCV1QwZmpWVWM)
 * Imbalance due to graph structure, algo behavior
 * Algo
  * Stationary
