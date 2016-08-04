@@ -20,7 +20,7 @@
  * What stats are useful for migration? in/out msg, in msg for next sstep?
  * When do you migrate? Are stats temporally sensitive? Knowing activation schedule can help decide.
  * No analysis of migration overhead.
-* **TODO Reading **
+* **TODO Reading**
  * Read PAGE on how giraph has poorer performance for metis. (Ravi)
  * IL paper on hashing and migration
 
