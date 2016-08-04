@@ -12,3 +12,16 @@
  * Return a subgraph BFS 
 * TODO:
  * Additional reading: Data and query model for TS graphs, Timeseries in Titan [AS]
+
+## Temporal Graph Analytics (Amol Deshpande)
+* _Presented by Abhilash_
+* Space: Node, neighbor, graph, size
+* Time: Point, interval
+* Snapshot over time. Key-Val pairs for vertices and edges. Different schemas for different vertices/edges.
+* Node-centric model. 
+ * Temporal node with many time-specific states for a given vertex.
+ * Set of temporal nodes: Temporal nodes within same interval.
+ * Temporal Subgraph
+* Dimensions for filtering (Cube)
+ * Node (select), Attribute (Filter), Time (Timeslice)
+* Map operation can be applied on node, or temporal node.
