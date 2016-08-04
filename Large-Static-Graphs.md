@@ -1,5 +1,5 @@
 # Large Static Graphs
-
+[Presentation Link](https://drive.google.com/open?id=0BwUbMRhXXYhqWXptcTVRaXVZWGM)
 ## Giraph Out of Core
 * _Presented by Diptanshu_
 * V props, E props and topo kept in separate files.
