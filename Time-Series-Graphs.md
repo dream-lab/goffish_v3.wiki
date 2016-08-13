@@ -26,3 +26,12 @@
  * Node (select), Attribute (Filter), Time (Timeslice)
 * Map operation can be applied on temporal node, or a snapshot of the node. one result for template or one result per snapsoht.
 * Evolution, ...
+
+## Temporal Graph Indexing
+* _Presented by Abhilash_
+* Approaches to temporal graph: Copy creates snapshot at each interval, Log of deltas, Copy+Log keeps snapshots and deltas between them
+* Delta is a change to a graph component. Sum of deltas: take latest of overlapping vertices, union of non-overlapping; difference, intersection, union; 
+* For each timespan, one graph forms the reference static graph for partitioning, e.g. median time, union-max, union mean.
+* Store versions of a partition, for a timespan, as a binary tree having original graph and deltas between parent and children to build different snapshots. Leaves of tree are snapshots. Inter-snapshot deltas also stored between leaves.
+* Reconstruct a node or a partition for a given timepoint from the tree.
+* Version chain for a given node: list of all partitions and event lists
