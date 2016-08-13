@@ -20,3 +20,9 @@
 * TODO
  * Additional Reading: Time evolving graphs [RD], dynamic graphs [RD], incremental algorithms [DK]
  
+## iGraph
+* _Presented by Diptanshu_
+* Graphs partitioned into different machines
+* Topo and attribute updates attrive as a stream
+* Multiple apps running at the same time
+* To be Continued...
