@@ -10,4 +10,4 @@ This page specifies proposed standard format for both normal graphs and property
 
 * JSON format for property graphs
    * Json Format each line of file is of the format, 
-     \[srcid, srcvalue, \[\[sinkid1, edgevalue1\],\[sinkid2, edgevalue2\] \]\] 
+     \[srcid, srcvalue, \[\[sinkid1, edgevalue1\], \[sinkid2, edgevalue2\] ... \]\] 
