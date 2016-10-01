@@ -9,4 +9,4 @@ This page specifies proposed standard format for both normal graphs and property
    * Any exta information required with sink?
 
 * JSON format for property graphs
-   *Json Format each line of file is of the format, _[srcid, srcvalue, [[sinkid1, edgevalue1],[sinkid2, edgevalue2] ]] _
+   * Json Format each line of file is of the format, _[srcid, srcvalue, [[sinkid1, edgevalue1],[sinkid2, edgevalue2] ]] _
