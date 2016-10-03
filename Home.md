@@ -1,7 +1,7 @@
 Welcome to the goffish_v3 wiki!
 
 * [High Level Architecture Design](https://github.com/dream-lab/goffish_v3/wiki/High-Level-Architecture-Design)
-* [Data Format]()
+* [Data Format](https://github.com/dream-lab/goffish_v3/wiki/Graph-Formats)
 * Types of graphs
   * [Large static graphs](https://github.com/dream-lab/goffish_v3/wiki/Large-Static-Graphs)
   * [Property graphs](https://github.com/dream-lab/goffish_v3/wiki/Property-Graphs)
