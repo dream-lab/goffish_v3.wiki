@@ -17,6 +17,5 @@ This page specifies proposed standard format for both normal graphs and property
    * Adding partition information for loading   
        \[srcid,pid, srcvalue, \[\[sinkid1, edgevalue1\], \[sinkid2, edgevalue2\] ... \]\] 
    * Adding partition and subgraph information for loading 
-
        \[srcid,pid,sgid,srcvalue, \[\[sinkid1, edgevalue1\], \[sinkid2, edgevalue2\] ... \]\]
    
