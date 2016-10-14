@@ -7,6 +7,9 @@ This page specifies proposed standard format for both normal graphs and property
 * Adjacency List with additional information for loading
    * this is file where each line of the format, _src pid_ _sink1_ _sink2_ ... 
    * Any extra information required with sink?
+* Adjacency List with Subgraph information including along with partition information
+   * this is file where each line of the format, _src pid sgid_ _sink1_ _sink2_ ...
+
 
 * JSON format for property graphs
    * Json Format each line of file is of the format, this is one of the defaults in Giraph(Code re-usability?)     
