@@ -14,6 +14,8 @@ This page specifies proposed standard format for both normal graphs and property
 * JSON format for property graphs
    * Json Format each line of file is of the format, this is one of the defaults in Giraph(Code re-usability?)     
      \[srcid, srcvalue, \[\[sinkid1, edgevalue1\], \[sinkid2, edgevalue2\] ... \]\] 
-   * Adding partition and subgraph information for loading   
+   * Adding partition information for loading   
        \[srcid,pid, srcvalue, \[\[sinkid1, edgevalue1\], \[sinkid2, edgevalue2\] ... \]\] 
+   * Adding partition and subgraph information for loading
+       \[srcid,pid,sgid srcvalue, \[\[sinkid1, edgevalue1\], \[sinkid2, edgevalue2\] ... \]\]
    
