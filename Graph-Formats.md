@@ -19,5 +19,5 @@ This page specifies proposed standard format for both normal graphs and property
    * Adding partition and subgraph information for loading  
     \[srcid,pid,sgid,srcvalue, \[\[sinkid1,edgeid1,edgevalue1\], \[sinkid2,edgeid2,edgevalue2\] ... \]\]
    * Value format needed for property graphs  
-      _key1_:_value1_$ _key2_:_value2_$..... 
+      _key1_:_type1_:_value1_$ _key2_:_type2_:_value2_$..... 
    
